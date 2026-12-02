@@ -46,7 +46,7 @@ jobs:
           - ring_version: "9.5"
             github_varirable_name: "CLOUDSERVER_RING_9_5"
     env:
-      CLOUDSERVER_TAG: 9.4.22
+      CLOUDSERVER_TAG: 2aa51f8b9f9b1c03cca53ac8726e3621c64fffb8
     steps:
       - name: Check out repository
         uses: actions/checkout@v5
