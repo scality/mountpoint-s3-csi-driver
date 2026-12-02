@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - test/S3C-11607-cloudserver-restore-status
   pull_request:
     branches:
       - '**'
@@ -45,7 +46,7 @@ jobs:
           - ring_version: "9.5"
             github_varirable_name: "CLOUDSERVER_RING_9_5"
     env:
-      CLOUDSERVER_TAG: ${{ vars[matrix.github_varirable_name] }}
+      CLOUDSERVER_TAG: 9.4.22
     steps:
       - name: Check out repository
         uses: actions/checkout@v5
