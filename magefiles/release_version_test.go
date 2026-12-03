@@ -111,6 +111,31 @@ func TestSemverNext(t *testing.T) {
 	}
 }
 
+func TestIsNextVersion(t *testing.T) {
+	tests := []struct {
+		prev, v string
+		want    bool
+	}{
+		{"2.2.0", "2.2.1", true},
+		{"2.2.0", "2.3.0", true},
+		{"2.2.0", "3.0.0", true},
+		{"2.2.0", "2.2.0", false},
+		{"2.2.0", "2.2.2", false},
+		{"2.2.0", "2.3.1", false},
+		{"2.2.0", "2.1.9", false},
+		{"2.2.3", "2.3.0", true},
+	}
+	for _, tt := range tests {
+		t.Run(tt.prev+"->"+tt.v, func(t *testing.T) {
+			prev, _ := parseSemver(tt.prev)
+			v, _ := parseSemver(tt.v)
+			if got := isNextVersion(prev, v); got != tt.want {
+				t.Errorf("isNextVersion(%s, %s) = %v, want %v", tt.prev, tt.v, got, tt.want)
+			}
+		})
+	}
+}
+
 func TestCheckRelease(t *testing.T) {
 	base := releaseFixture()
 	tests := []struct {
