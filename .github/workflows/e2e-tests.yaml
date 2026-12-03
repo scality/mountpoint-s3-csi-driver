@@ -33,6 +33,27 @@ jobs:
       namespace: ${{ github.repository_owner }}
       tag: ${{ github.sha }}
 
+  # E2E test image (tests/e2e/Dockerfile): the same e2e suite, published so other
+  # CI systems (Scality Integration) run it against their own cluster and S3.
+  e2e-image:
+    name: E2E Test Image
+    permissions:
+      contents: read
+      packages: write
+    uses: scality/workflows/.github/workflows/docker-build.yaml@v2
+    with:
+      context: .
+      file: tests/e2e/Dockerfile
+      name: mountpoint-s3-csi-driver/e2e-tests
+      namespace: ${{ github.repository_owner }}
+      tag: ${{ github.sha }}
+      build-args: |
+        CSI_IMAGE_TAG=${{ github.sha }}
+        VCS_REF=${{ github.sha }}
+      # Same platform as the dev driver image it installs (amd64 only);
+      # release.yaml publishes both platforms with the release tag.
+      platforms: linux/amd64
+
   e2e-tests:
     name: v${{ matrix.ring_version }}
     runs-on: ubuntu-22.04-8core
@@ -346,4 +367,87 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           file: ./tests/e2e/test-results/e2e-tls-tests-results.xml
           flags: e2e_tls_tests
+          slug: scality/mountpoint-s3-csi-driver
+
+  # Runs the e2e suite through the published test image, the way Scality
+  # Integration runs it: the caller provides the cluster, S3, DNS and credentials.
+  e2e-tests-image:
+    name: E2E Test Image v${{ matrix.ring_version }}
+    runs-on: ubuntu-22.04-8core
+    timeout-minutes: 45
+    needs: [dev-image, e2e-image]
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - ring_version: "9.5"
+            github_varirable_name: "CLOUDSERVER_RING_9_5"
+    env:
+      CLOUDSERVER_TAG: ${{ vars[matrix.github_varirable_name] }}
+      E2E_IMAGE: ghcr.io/${{ github.repository }}/e2e-tests:${{ github.sha }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+
+      - name: CI Setup
+        uses: ./.github/actions/ci-setup
+        with:
+          cluster_name: e2e-image-cluster
+
+      - name: Pull Container Images
+        run: |
+          docker pull ghcr.io/${{ github.repository }}:${{ github.sha }}
+          docker pull "${E2E_IMAGE}"
+
+      - name: Load CSI Driver into KIND and Deploy Cloudserver (S3)
+        run: |
+          kind load docker-image ghcr.io/${{ github.repository }}:${{ github.sha }} --name e2e-image-cluster
+          mage e2e:deployS3
+
+      - name: Get Host IP Address
+        id: get_ip
+        run: echo "host_ip=$(hostname -I | awk '{print $1}')" >> "$GITHUB_OUTPUT"
+
+      - name: Configure CoreDNS for S3 FQDN
+        run: S3_HOST_IP=${{ steps.get_ip.outputs.host_ip }} mage e2e:configureCIDNS
+
+      - name: Start Kubernetes Event and Log Capture
+        run: mage e2e:startCapture
+
+      - name: Run E2E Tests from the Test Image
+        run: |
+          mkdir -p test-results
+          docker run --rm --network host \
+            --add-host "s3.scality.com:${{ steps.get_ip.outputs.host_ip }}" \
+            -v "${KUBECONFIG}:/kube/config:ro" \
+            -e KUBECONFIG=/kube/config \
+            -e S3_ENDPOINT_URL=http://s3.scality.com:8000 \
+            -e JUNIT_REPORT=test-results/e2e-image-tests-results.xml \
+            -v "${{ github.workspace }}/test-results:/workspace/tests/e2e/test-results" \
+            "${E2E_IMAGE}"
+
+      - name: Stop Capture and Collect Artifacts
+        if: always()
+        run: |
+          mage e2e:stopCapture
+          mkdir -p artifacts
+          cp -r test-results artifacts/ || true
+
+      - name: Upload Test Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-image-test-artifacts-${{ matrix.ring_version }}
+          path: artifacts
+
+      - name: Upload test results to Codecov
+        if: ${{ always() }}
+        uses: codecov/test-results-action@v1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          file: ./test-results/e2e-image-tests-results.xml
+          flags: e2e_image_tests,cloudserver_${{ matrix.ring_version }}
           slug: scality/mountpoint-s3-csi-driver
