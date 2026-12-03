@@ -47,6 +47,20 @@ func parseSemver(s string) (semver, error) {
 
 func (v semver) String() string { return fmt.Sprintf("%d.%d.%d", v.major, v.minor, v.patch) }
 
+// majorMinor is the docs version of v (the docs site has one version per X.Y).
+func (v semver) majorMinor() string { return fmt.Sprintf("%d.%d", v.major, v.minor) }
+
+func (v semver) compare(o semver) int {
+	switch {
+	case v.major != o.major:
+		return v.major - o.major
+	case v.minor != o.minor:
+		return v.minor - o.minor
+	default:
+		return v.patch - o.patch
+	}
+}
+
 // next returns the version one patch, minor or major step after v.
 func (v semver) next(level string) (semver, error) {
 	switch level {
@@ -58,6 +72,21 @@ func (v semver) next(level string) (semver, error) {
 		return semver{v.major + 1, 0, 0}, nil
 	}
 	return semver{}, fmt.Errorf("bump level %q: want patch, minor or major", level)
+}
+
+// nextVersions lists the versions one patch, minor or major step after v.
+func (v semver) nextVersions() []semver {
+	var out []semver
+	for _, level := range []string{"patch", "minor", "major"} {
+		n, _ := v.next(level)
+		out = append(out, n)
+	}
+	return out
+}
+
+// isNextVersion reports whether v is exactly one patch, minor or major step after prev.
+func isNextVersion(prev, v semver) bool {
+	return slices.Contains(prev.nextVersions(), v)
 }
 
 // versionPlace is a place in the repository that holds the current version.
