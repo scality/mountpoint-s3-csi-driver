@@ -207,6 +207,16 @@ KIND_CLUSTER_NAME=helm-test-cluster mage loadImageToCluster
 mage createSecret
 ```
 
+## Release Targets
+
+| Command | Purpose |
+|---------|---------|
+| `mage release:bump patch` (or `minor`, `major`) | Write the next version in every version place and add a release-notes stub |
+| `mage release:check` | Check that every version place holds the Chart.yaml version and that its release notes are written |
+| `mage release:plan` | Print what the Release workflow would publish (read-only) |
+
+See [RELEASING.md](../RELEASING.md) for the release steps.
+
 ## Prerequisites
 
 - kind or minikube cluster running
