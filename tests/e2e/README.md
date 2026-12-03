@@ -131,11 +131,10 @@ Scality Integration, which tests S3 Connector builds) run the same tests without
 | `<sha>` (commit SHA) | E2E workflow, on every pull request and `main` push | dev image `<sha>` (amd64 only) | Trying a change before a release |
 | `<release>` (for example `2.2.0`) | Release workflow | `<release>` | Pinning a released driver |
 
-- Release tags are immutable: the release workflow fails rather than re-push an existing
-  `<release>` image tag. A release whose `<release>` test image already exists ends with a red
-  test image guard job and no test image build; the driver release itself completes.
-- A test-only change (`tests/e2e`, `magefiles`, `tests/e2e/Dockerfile`) reaches the published
-  image with the next driver release.
+- Release tags are immutable: Release publishes `<release>` once and never re-pushes it.
+- A test-only change (`tests/e2e/`, `magefiles/`) is released like a driver change: bump the
+  version and run Release ([RELEASING.md](../../RELEASING.md)); until then use the `<sha>` image of
+  the merged commit.
 - A change to the test image contract (inputs, mounts, paths, entrypoint or default command) must
   be called out in the release notes, since consumers pin a tag and run it with fixed options.
 
