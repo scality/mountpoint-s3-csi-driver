@@ -108,3 +108,72 @@ ginkgo run -v --focus "credentials" . -- --s3-endpoint-url=http://s3.example.com
 - **Authentication errors**: Check credentials in `integration_config.json`
 - **Network issues**: Verify S3 endpoint is accessible
 - **KUBECONFIG errors**: Ensure kubectl can connect to your cluster
+
+## E2E Test Image
+
+The e2e suite is also published as a container image, so other CI systems (for example
+Scality Integration, which tests S3 Connector builds) run the same tests without copying them:
+
+- Image: `ghcr.io/scality/mountpoint-s3-csi-driver/e2e-tests:<tag>` (see [Image tags](#image-tags)).
+  The image installs the driver image named by `CSI_IMAGE_TAG` (baked in at build time) with the
+  Helm chart from the commit it was built from.
+- Built from [`tests/e2e/Dockerfile`](Dockerfile) (build context: repository root). It contains
+  Go with warm module and build caches, Mage, Ginkgo, kubectl and Helm; it needs no network
+  access to Go servers at run time.
+- Entrypoint `mage`, default command `e2e:all` (load credentials, `helm upgrade --install`
+  the driver, run the Ginkgo suite). Working directory: `/workspace` (a copy of the repository
+  files Mage needs).
+
+### Image tags
+
+| Tag | Published by | Driver image installed | Use |
+|-----|--------------|------------------------|-----|
+| `<sha>` (commit SHA) | E2E workflow, on every pull request and `main` push | dev image `<sha>` (amd64 only) | Trying a change before a release |
+| `<release>` (for example `2.2.0`) | Release workflow | `<release>` | Pinning a released driver |
+
+- Release tags are immutable: the release workflow fails rather than re-push an existing
+  `<release>` image tag. A release whose `<release>` test image already exists ends with a red
+  test image guard job and no test image build; the driver release itself completes.
+- A test-only change (`tests/e2e`, `magefiles`, `tests/e2e/Dockerfile`) reaches the published
+  image with the next driver release.
+- A change to the test image contract (inputs, mounts, paths, entrypoint or default command) must
+  be called out in the release notes, since consumers pin a tag and run it with fixed options.
+
+### Inputs
+
+| Input | How | Required |
+|-------|-----|----------|
+| Cluster access | Mount a kubeconfig and set `KUBECONFIG` to its path | Yes |
+| S3 endpoint | `S3_ENDPOINT_URL`, for example `http://s3.example.com:8000` | Yes |
+| Credentials | Mount a file over `/workspace/tests/e2e/integration_config.json` (same shape as the [default file](integration_config.json): `credentials.account.account1` and `account2` with `username`, `accessKey`, `secretKey`, `canonicalId`) | No (defaults to the CloudServer test accounts) |
+| JUnit report | `JUNIT_REPORT=test-results/<name>.xml` (relative to `tests/e2e`) and mount a directory at `/workspace/tests/e2e/test-results` | No |
+| Namespace | `CSI_NAMESPACE` (default `kube-system`) | No |
+| Driver image | `CSI_IMAGE_REPOSITORY`, `CSI_IMAGE_TAG` override the baked-in values | No |
+
+DNS is the caller's job: the S3 endpoint host name must resolve inside the test container (it
+creates buckets) and inside the cluster pods (Mountpoint pods mount the buckets). With kind,
+`mage e2e:configureCIDNS` adds the CoreDNS entry; for the container, use `--add-host`, the host's
+`/etc/hosts` or the host network.
+
+The exit code is the test result. Uninstall the driver (`mage e2e:uninstall` with the same image)
+before a second run on the same cluster if you want a clean install; `e2e:all` upgrades an
+existing release in place.
+
+### Example
+
+```bash
+docker run --rm --network host \
+  --add-host s3.example.com:<S3 host IP> \
+  -v "$HOME/.kube/config:/kube/config:ro" -e KUBECONFIG=/kube/config \
+  -e S3_ENDPOINT_URL=http://s3.example.com:8000 \
+  -v "$PWD/integration_config.json:/workspace/tests/e2e/integration_config.json:ro" \
+  -e JUNIT_REPORT=test-results/e2e-tests-results.xml \
+  -v "$PWD/test-results:/workspace/tests/e2e/test-results" \
+  ghcr.io/scality/mountpoint-s3-csi-driver/e2e-tests:2.2.0
+```
+
+`nerdctl run` takes the same options. To build the image locally:
+
+```bash
+docker build -f tests/e2e/Dockerfile --build-arg CSI_IMAGE_TAG=<driver tag> -t mountpoint-s3-csi-driver/e2e-tests:local .
+```
