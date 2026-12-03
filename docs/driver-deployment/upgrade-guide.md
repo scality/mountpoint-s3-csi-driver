@@ -11,6 +11,10 @@ This guide provides instructions for upgrading the Scality CSI Driver for S3 fro
 
 Before upgrading, ensure all requirements outlined in the **[Prerequisites](prerequisites.md)** guide are met for the target version.
 
+!!! note "Helm 3.14 or later required"
+    The upgrade commands in this guide use `--reset-then-reuse-values`, which requires Helm 3.14 or later.
+    Plain `--reuse-values` keeps the previous chart's default values, including the driver image tag, so the upgraded release can keep running the old image.
+
 ## Pre-Upgrade Steps
 
 **Step 1. Set namespace variable:**
@@ -78,7 +82,7 @@ helm upgrade scality-mountpoint-s3-csi-driver \
   oci://ghcr.io/scality/mountpoint-s3-csi-driver/helm-charts/scality-mountpoint-s3-csi-driver \
   --version 1.2.0 \
   --namespace ${NAMESPACE} \
-  --reuse-values
+  --reset-then-reuse-values
 ```
 
 Verify the upgrade to v1.2.0:
@@ -96,7 +100,7 @@ helm upgrade scality-mountpoint-s3-csi-driver \
   oci://ghcr.io/scality/mountpoint-s3-csi-driver/helm-charts/scality-mountpoint-s3-csi-driver \
   --version 2.2.0 \
   --namespace ${NAMESPACE} \
-  --reuse-values \
+  --reset-then-reuse-values \
   --dry-run
 ```
 
@@ -120,7 +124,7 @@ helm upgrade scality-mountpoint-s3-csi-driver \
   oci://ghcr.io/scality/mountpoint-s3-csi-driver/helm-charts/scality-mountpoint-s3-csi-driver \
   --version 2.2.0 \
   --namespace ${NAMESPACE} \
-  --reuse-values
+  --reset-then-reuse-values
 ```
 
 ### Option B: Upgrade with Custom Values

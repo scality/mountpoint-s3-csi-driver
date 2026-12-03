@@ -67,7 +67,7 @@ To rotate the CA certificate, update the Helm release with the new certificate f
 helm upgrade scality-s3-csi \
   ./charts/scality-mountpoint-s3-csi-driver \
   --namespace kube-system \
-  --reuse-values \
+  --reset-then-reuse-values \
   --set-file tls.caCertData=/path/to/new/ca.crt
 ```
 
@@ -136,7 +136,7 @@ kubectl delete configmap s3-ca-cert -n mount-s3
 helm upgrade scality-s3-csi \
   ./charts/scality-mountpoint-s3-csi-driver \
   --namespace kube-system \
-  --reuse-values \
+  --reset-then-reuse-values \
   --set tls.caCertConfigMap=s3-ca-cert \
   --set-file tls.caCertData=/path/to/your/ca.crt
 ```
