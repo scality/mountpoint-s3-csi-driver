@@ -1,5 +1,36 @@
 # Release Notes
 
+## [2.2.1](https://github.com/scality/mountpoint-s3-csi-driver/releases/tag/2.2.1)
+
+December 3, 2026
+
+### What's New
+
+- **End-to-end test image**: Each release now also publishes the test image
+  `ghcr.io/scality/mountpoint-s3-csi-driver/e2e-tests:<version>`, which runs this repository's
+  end-to-end suite against any cluster and S3 endpoint.
+  See [tests/e2e/README.md](https://github.com/scality/mountpoint-s3-csi-driver/blob/main/tests/e2e/README.md)
+  for details.
+
+### Bug Fixes
+
+- **Driver version reported as 2.1.1**: The 2.2.0 driver reported its version as 2.1.1. The controller
+  reuses a mounter pod only when the pod's `mounted-by-csi-driver-version` label equals the
+  controller's version, so after an upgrade from 2.1.1 to 2.2.0, new workloads could share mounter
+  pods created by 2.1.1. 2.2.1 reports its own version: after the upgrade, new workloads get mounter
+  pods created by 2.2.1, and mounter pods that are already running keep serving their workloads.
+
+### Documentation
+
+- **Upgrade guide**: The upgrade commands use `helm upgrade --reset-then-reuse-values` (Helm 3.14 or
+  later) instead of `--reuse-values`. `--reuse-values` kept the previous chart's default values: the
+  image tag stayed at the old version, and an upgrade from 2.1.1 failed with a nil pointer error on
+  `tls`.
+
+### Breaking Changes
+
+None.
+
 ## [2.2.0](https://github.com/scality/mountpoint-s3-csi-driver/releases/tag/2.2.0)
 
 April 1, 2026
