@@ -83,6 +83,10 @@ exclude = [
     "^https?://get\\.helm\\.sh/.*\\$\\{.*\\}.*$",
     "^https?://get\\.helm\\.sh/.*\\%7B.*\\%7D.*$",
 
+    # Exclude the registry and API endpoints that magefiles/release_plan.go builds by appending a repository and tag
+    "^https?://ghcr\\.io/(v2/|token\\?scope=repository)$",
+    "^https?://api\\.github\\.com/repos/$",
+
     # Exclude GitHub edit/blob URLs that may not be accessible
     "github\\.com/.*/edit/",
     "github\\.com/.*/blob/.*/.*\\.(md|txt)$",

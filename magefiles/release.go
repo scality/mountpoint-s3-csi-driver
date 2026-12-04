@@ -3,6 +3,7 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"os"
 	"sort"
@@ -55,6 +56,38 @@ func (Release) Check() error {
 		return fmt.Errorf("release check failed (Chart.yaml version %s):\n  %s", v, strings.Join(problems, "\n  "))
 	}
 	fmt.Printf("Release check passed: %d version places hold %s and the %s release notes are written.\n", len(versionPlaces), v, v)
+	return nil
+}
+
+// Plan decides what the Release workflow publishes for the Chart.yaml version: full, resume or stop.
+func (Release) Plan() error {
+	repo := os.Getenv("GITHUB_REPOSITORY")
+	if repo == "" {
+		repo = defaultRepository
+	}
+	state, err := gatherReleaseState(repo, os.Getenv("GITHUB_REF"), newGitHubReader())
+	if err != nil {
+		return fmt.Errorf("release plan: %w", err)
+	}
+	plan := decideRelease(state)
+	if plan.action == "full" || plan.action == "resume" {
+		reported, err := driverBinaryVersion()
+		if err != nil {
+			return fmt.Errorf("release plan: driver binary version: %w", err)
+		}
+		fmt.Printf("The driver binary reports %s.\n", reported)
+		plan = checkBinaryVersion(plan, reported)
+	}
+	for _, line := range plan.outputs() {
+		fmt.Println("  " + line)
+	}
+	if err := writeGitHubPlan(plan); err != nil {
+		return err
+	}
+	if plan.action == "stop" {
+		return errors.New(plan.summary)
+	}
+	fmt.Println(plan.summary)
 	return nil
 }
 
