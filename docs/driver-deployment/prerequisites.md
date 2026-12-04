@@ -11,7 +11,7 @@ Before installing the Scality CSI Driver for S3, ensure the environment meets th
 **Tools:**
 
 - `kubectl` configured to communicate with the cluster.
-- [Helm](https://helm.sh/docs/intro/install/) v3.8.0 or newer installed.
+- [Helm](https://helm.sh/docs/intro/install/) v3.8.0 or newer installed (v3.14.0 or newer for the upgrade commands in the [Upgrade Guide](upgrade-guide.md)).
 - `jq` (optional but recommended) for parsing JSON output in troubleshooting commands.
 
 **RBAC (Role-Based Access Control):**

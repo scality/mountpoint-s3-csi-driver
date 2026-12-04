@@ -14,8 +14,13 @@
 #limitations under the License.
 SHELL = /bin/bash
 
-# MP CSI Driver version
-VERSION=2.1.1
+# MP CSI Driver version, read from the Helm chart so it cannot drift from it.
+# Can be overridden on the make command line, e.g. `make VERSION=x.y.z bin`;
+# an environment variable VERSION is ignored.
+VERSION := $(shell sed -n 's/^version: *//p' charts/scality-mountpoint-s3-csi-driver/Chart.yaml | tr -d '"\047 \r')
+ifeq ($(strip $(VERSION)),)
+$(error VERSION is empty: set VERSION=<x.y.z> or check the top-level version: in charts/scality-mountpoint-s3-csi-driver/Chart.yaml)
+endif
 
 # List of allowed licenses in the CSI Driver's dependencies.
 # See https://github.com/google/licenseclassifier/blob/e6a9bb99b5a6f71d5a34336b8245e305f5430f99/license_type.go#L28 for list of canonical names for licenses.
