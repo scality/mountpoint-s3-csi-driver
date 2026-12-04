@@ -69,7 +69,7 @@ jobs:
       CLOUDSERVER_TAG: ${{ vars[matrix.github_varirable_name] }}
     steps:
       - name: Check out repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v6
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
@@ -80,7 +80,7 @@ jobs:
           cluster_name: helm-test-cluster
 
       - name: Set up Go
-        uses: actions/setup-go@v4
+        uses: actions/setup-go@v6
         with:
           go-version-file: "tests/e2e/go.mod"
           cache: true
@@ -137,7 +137,7 @@ jobs:
 
       - name: Upload Test Artifacts
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: e2e-test-artifacts-${{ matrix.ring_version }}
           path: artifacts
@@ -158,7 +158,7 @@ jobs:
     needs: dev-image
     steps:
       - name: Check out repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v6
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
@@ -221,7 +221,7 @@ jobs:
 
       - name: Upload Test Artifacts
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: taint-watcher-test-artifacts
           path: artifacts
@@ -236,7 +236,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - name: Check out repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0
 
@@ -274,7 +274,7 @@ jobs:
 
       - name: Upload Test Artifacts
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: s3-tls-verify-artifacts
           path: artifacts
@@ -288,7 +288,7 @@ jobs:
       CLOUDSERVER_TAG: ${{ vars.CLOUDSERVER_RING_9_5 }}
     steps:
       - name: Check out repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v6
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
@@ -299,7 +299,7 @@ jobs:
           cluster_name: tls-e2e-cluster
 
       - name: Set up Go
-        uses: actions/setup-go@v4
+        uses: actions/setup-go@v6
         with:
           go-version-file: "tests/e2e/go.mod"
           cache: true
@@ -355,7 +355,7 @@ jobs:
 
       - name: Upload Test Artifacts
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: e2e-tls-test-artifacts
           path: artifacts
