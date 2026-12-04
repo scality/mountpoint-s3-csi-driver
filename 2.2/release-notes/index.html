@@ -64,7 +64,7 @@
     
     
   <meta name="panzoom-theme" content="material">
-<meta name="panzoom-data" content='{"selectors": [".mermaid", ".d2"], "initial_zoom_level": 1.0}'> </head>
+<meta name="panzoom-data" content='{"selectors": [".d2", ".mermaid"], "initial_zoom_level": 1.0}'> </head>
   
   
     
@@ -1667,6 +1667,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#221" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2.1
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#220" class="md-nav__link">
     <span class="md-ellipsis">
       2.2.0
@@ -1815,6 +1824,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#221" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2.1
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#220" class="md-nav__link">
     <span class="md-ellipsis">
       2.2.0
@@ -1924,9 +1942,36 @@
 
 
 <h1 id="release-notes">Release Notes</h1>
+<h2 id="221"><a href="https://github.com/scality/mountpoint-s3-csi-driver/releases/tag/2.2.1">2.2.1</a></h2>
+<p>December 3, 2026</p>
+<h3 id="whats-new">What's New</h3>
+<ul>
+<li><strong>End-to-end test image</strong>: Each release now also publishes the test image
+  <code>ghcr.io/scality/mountpoint-s3-csi-driver/e2e-tests:&lt;version&gt;</code>, which runs this repository's
+  end-to-end suite against any cluster and S3 endpoint.
+  See <a href="https://github.com/scality/mountpoint-s3-csi-driver/blob/main/tests/e2e/README.md">tests/e2e/README.md</a>
+  for details.</li>
+</ul>
+<h3 id="bug-fixes">Bug Fixes</h3>
+<ul>
+<li><strong>Driver version reported as 2.1.1</strong>: The 2.2.0 driver reported its version as 2.1.1. The controller
+  reuses a mounter pod only when the pod's <code>mounted-by-csi-driver-version</code> label equals the
+  controller's version, so after an upgrade from 2.1.1 to 2.2.0, new workloads could share mounter
+  pods created by 2.1.1. 2.2.1 reports its own version: after the upgrade, new workloads get mounter
+  pods created by 2.2.1, and mounter pods that are already running keep serving their workloads.</li>
+</ul>
+<h3 id="documentation">Documentation</h3>
+<ul>
+<li><strong>Upgrade guide</strong>: The upgrade commands use <code>helm upgrade --reset-then-reuse-values</code> (Helm 3.14 or
+  later) instead of <code>--reuse-values</code>. <code>--reuse-values</code> kept the previous chart's default values: the
+  image tag stayed at the old version, and an upgrade from 2.1.1 failed with a nil pointer error on
+  <code>tls</code>.</li>
+</ul>
+<h3 id="breaking-changes">Breaking Changes</h3>
+<p>None.</p>
 <h2 id="220"><a href="https://github.com/scality/mountpoint-s3-csi-driver/releases/tag/2.2.0">2.2.0</a></h2>
 <p>April 1, 2026</p>
-<h3 id="whats-new">What's New</h3>
+<h3 id="whats-new_1">What's New</h3>
 <ul>
 <li>
 <p><strong>Custom CA Certificate Support for TLS</strong>: Added support for injecting custom CA certificates
@@ -1959,7 +2004,7 @@
   communication protocol, mount options handling, or expected binary behavior, workloads
   could experience subtle and hard-to-diagnose mount failures during the upgrade window.
   Version-aware management eliminates this class of issue entirely.</p>
-<h3 id="bug-fixes">Bug Fixes</h3>
+<h3 id="bug-fixes_1">Bug Fixes</h3>
 <ul>
 <li><strong>Concurrent volume mount race condition</strong>: Fixed a race condition where multiple pods
   sharing the same volume could fail to mount when starting at the same time on the same
@@ -1989,11 +2034,11 @@
   preserving the full value.</p>
 </li>
 </ul>
-<h3 id="breaking-changes">Breaking Changes</h3>
+<h3 id="breaking-changes_1">Breaking Changes</h3>
 <p>None.</p>
 <h2 id="211"><a href="https://github.com/scality/mountpoint-s3-csi-driver/releases/tag/2.1.1">2.1.1</a></h2>
 <p>March 5, 2026</p>
-<h3 id="bug-fixes_1">Bug Fixes</h3>
+<h3 id="bug-fixes_2">Bug Fixes</h3>
 <ul>
 <li><strong>Mounter Pod FSGroup</strong>: Fixed volume mount failure when workload pods specify <code>fsGroup</code> in their
   <code>securityContext</code>. The mounter pod's communication socket (<code>/comm/mount.sock</code>) timed out because
@@ -2001,27 +2046,27 @@
   <code>PodSecurityContext</code>, ensuring the communication directory is writable by the non-root mount-s3
   process regardless of the workload pod's <code>fsGroup</code> configuration.</li>
 </ul>
-<h3 id="breaking-changes_1">Breaking Changes</h3>
+<h3 id="breaking-changes_2">Breaking Changes</h3>
 <p>None.</p>
 <h2 id="210"><a href="https://github.com/scality/mountpoint-s3-csi-driver/releases/tag/2.1.0">2.1.0</a></h2>
 <p>January 27, 2026</p>
-<h3 id="whats-new_1">What's New</h3>
+<h3 id="whats-new_2">What's New</h3>
 <ul>
 <li><strong>UUID Secret Key Support</strong> (<a href="https://github.com/scality/mountpoint-s3-csi-driver/issues/280">#280</a>): Added support for UUID format
   in secret key validation, enabling compatibility with S3 providers that use UUID-formatted secret keys.</li>
 <li><strong>Documentation Updates</strong>: Updated architecture documentation to reflect v2 pod mounter strategy, including new Pod Mounter
   Architecture and CRD Reference pages, updated provisioning flows, and improved reference documentation.</li>
 </ul>
-<h3 id="bug-fixes_2">Bug Fixes</h3>
+<h3 id="bug-fixes_3">Bug Fixes</h3>
 <ul>
 <li><strong>DeleteVolume Credentials</strong>: Fixed DeleteVolume to use provisioner secrets from the request instead of always using
   driver-level credentials. This resolves bucket deletion failures when volumes were created with different account credentials.</li>
 </ul>
-<h3 id="breaking-changes_2">Breaking Changes</h3>
+<h3 id="breaking-changes_3">Breaking Changes</h3>
 <p>None.</p>
 <h2 id="201"><a href="https://github.com/scality/mountpoint-s3-csi-driver/releases/tag/2.0.1">2.0.1</a></h2>
 <p>October 17, 2025</p>
-<h3 id="bug-fixes_3">Bug Fixes</h3>
+<h3 id="bug-fixes_4">Bug Fixes</h3>
 <ul>
 <li><strong>Credential Validation</strong>: Fixed validation logic that was incorrectly rejecting IAM standard 20-character access keys when using node-publish-secret in dynamic provisioning.</li>
 <li><strong>Enhanced Documentation</strong>: Updated documentation to reflect correct usage for node pubblish creds for dynamic provisioning.
@@ -2034,7 +2079,7 @@
 </ul>
 <h2 id="200"><a href="https://github.com/scality/mountpoint-s3-csi-driver/releases/tag/2.0.0">2.0.0</a></h2>
 <p>September 30, 2025</p>
-<h3 id="whats-new_2">What's New</h3>
+<h3 id="whats-new_3">What's New</h3>
 <ul>
 <li><strong>Pod Mounter Strategy</strong>: New default mounting approach using dedicated mounter pods for improved isolation and resource management.</li>
 <li><strong>MountpointS3PodAttachment CRD</strong>: Introduced Custom Resource Definition to track volume attachments and enable volume sharing across multiple pods.</li>
@@ -2042,7 +2087,7 @@
 <li><strong>Enhanced Resource Management</strong>: Automatic resource request/limit calculation for mounter pods based on cache size and mount options.</li>
 <li><strong>Controller Improvements</strong>: Enhanced controller service with CRD reconciliation for managing pod attachments.</li>
 </ul>
-<h3 id="breaking-changes_3">Breaking Changes</h3>
+<h3 id="breaking-changes_4">Breaking Changes</h3>
 <ul>
 <li>Default mounter strategy changed from systemd to pod-based mounter. Legacy systemd mounter is still available and will use pod-based mounter once the mount is requested again(pod restarts).</li>
 <li>Requires installation of MountpointS3PodAttachment CRD via kustomize or manual application. Helm v3 does not support automatic installation of CRDs on upgrades.</li>
@@ -2056,7 +2101,7 @@
 <p>For complete upgrade instructions, see the <a href="../driver-deployment/upgrade-guide/">Upgrade Guide</a>.</p>
 <h2 id="120"><a href="https://github.com/scality/mountpoint-s3-csi-driver/releases/tag/1.2.0">1.2.0</a></h2>
 <p>August 21, 2025</p>
-<h3 id="whats-new_3">What's New</h3>
+<h3 id="whats-new_4">What's New</h3>
 <ul>
 <li><strong>Dynamic Provisioning</strong>: Added support for automatic S3 bucket creation during PersistentVolumeClaim provisioning referencing a storage class.</li>
 <li><strong>Controller Service</strong>: Controller service is now deployed by default (previously experimental) to support dynamic provisioning.</li>
@@ -2070,7 +2115,7 @@
 </ul>
 <h2 id="111"><a href="https://github.com/scality/mountpoint-s3-csi-driver/releases/tag/1.1.1">1.1.1</a></h2>
 <p>August 5, 2025</p>
-<h3 id="whats-new_4">What's New</h3>
+<h3 id="whats-new_5">What's New</h3>
 <ul>
 <li><strong>Product Name Update</strong>: Renamed from "Scality S3 CSI Driver" to "Scality CSI Driver for S3" per AWS legal requirements.</li>
 <li><strong>Enhanced Documentation</strong>: Added comprehensive architecture documentation including:</li>
@@ -2078,14 +2123,14 @@
 <li>Static provisioning flow documentation with detailed workflows</li>
 <li>S3 credentials management architecture and best practices</li>
 </ul>
-<h3 id="bug-fixes_4">Bug Fixes</h3>
+<h3 id="bug-fixes_5">Bug Fixes</h3>
 <ul>
 <li><strong>SystemD D-Bus Reliability</strong>: Fixed D-Bus connection recreation for improved SystemD mount reliability and error handling.</li>
 <li><strong>Documentation Improvements</strong>: Remove base64 mention from credentials in kubernetes secrets as the CSI driver does not use it.</li>
 </ul>
 <h2 id="110"><a href="https://github.com/scality/mountpoint-s3-csi-driver/releases/tag/1.1.0">1.1.0</a></h2>
 <p>June 26, 2025</p>
-<h3 id="whats-new_5">What's New</h3>
+<h3 id="whats-new_6">What's New</h3>
 <ul>
 <li>Enabled <code>force-path-style</code> at the driver level to support fully qualified domain names (FQDNs) for RING S3 endpoints.</li>
 </ul>
@@ -2098,7 +2143,7 @@
 </ul>
 <h2 id="100"><a href="https://github.com/scality/mountpoint-s3-csi-driver/releases/tag/1.0.0">1.0.0</a></h2>
 <p>June 13, 2025</p>
-<h3 id="whats-new_6">What's New</h3>
+<h3 id="whats-new_7">What's New</h3>
 <ul>
 <li>General Availability (GA) release of the Scality S3 CSI Driver.</li>
 <li>Production‑ready <a href="https://github.com/scality/mountpoint-s3-csi-driver/tree/main/charts/scality-mountpoint-s3-csi-driver">Helm chart</a> for production deployment.</li>

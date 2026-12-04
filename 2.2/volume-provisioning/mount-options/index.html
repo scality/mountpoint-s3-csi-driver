@@ -64,7 +64,7 @@
     
     
   <meta name="panzoom-theme" content="material">
-<meta name="panzoom-data" content='{"selectors": [".mermaid", ".d2"], "initial_zoom_level": 1.0}'> </head>
+<meta name="panzoom-data" content='{"selectors": [".d2", ".mermaid"], "initial_zoom_level": 1.0}'> </head>
   
   
     
@@ -1876,24 +1876,24 @@ These options are passed directly to the underlying Mountpoint for S3 client.</p
 </span><span id="__span-0-7"><span class="w">    </span><span class="nt">storage</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1Pi</span>
 </span><span id="__span-0-8"><span class="w">  </span><span class="nt">accessModes</span><span class="p">:</span>
 </span><span id="__span-0-9"><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ReadWriteMany</span>
-</span><span id="__span-0-10"><span class="w">  </span><span class="nt">storageClassName</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="w"> </span><span class="c1"># For static provisioning</span>
+</span><span id="__span-0-10"><span class="w">  </span><span class="nt">storageClassName</span><span class="p">:</span><span class="w"> </span><span class="s">""</span><span class="w"> </span><span class="c1"># For static provisioning</span>
 </span><span id="__span-0-11"><span class="w">  </span><span class="nt">persistentVolumeReclaimPolicy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Retain</span>
 </span><span id="__span-0-12"><span class="w">  </span><span class="nt">mountOptions</span><span class="p">:</span>
-</span><span id="__span-0-13"><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;allow-delete&quot;</span><span class="w">         </span><span class="c1"># Allows deleting objects</span>
-</span><span id="__span-0-14"><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;uid=1000&quot;</span><span class="w">             </span><span class="c1"># Sets mounted files/dirs UID to 1000</span>
-</span><span id="__span-0-15"><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;gid=1000&quot;</span><span class="w">             </span><span class="c1"># Sets mounted files/dirs GID to 1000</span>
-</span><span id="__span-0-16"><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;allow-other&quot;</span><span class="w">          </span><span class="c1"># Allows non-root users to access the mount</span>
-</span><span id="__span-0-17"><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;file-mode=0640&quot;</span><span class="w">       </span><span class="c1"># Sets file permissions to rw-r-----</span>
-</span><span id="__span-0-18"><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;dir-mode=0750&quot;</span><span class="w">        </span><span class="c1"># Sets directory permissions to rwxr-x---</span>
-</span><span id="__span-0-19"><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;region=eu-west-1&quot;</span><span class="w">     </span><span class="c1"># Overrides S3 region for this PV</span>
-</span><span id="__span-0-20"><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;prefix=app-data/&quot;</span><span class="w">     </span><span class="c1"># Mounts only the &#39;app-data/&#39; prefix from the bucket</span>
-</span><span id="__span-0-21"><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;cache</span><span class="nv"> </span><span class="s">/mnt/host_cache/my-s3-volume&quot;</span><span class="w"> </span><span class="c1"># Enables caching to a host path</span>
-</span><span id="__span-0-22"><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;debug&quot;</span><span class="w">                </span><span class="c1"># Enables Mountpoint debug logging</span>
+</span><span id="__span-0-13"><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"allow-delete"</span><span class="w">         </span><span class="c1"># Allows deleting objects</span>
+</span><span id="__span-0-14"><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"uid=1000"</span><span class="w">             </span><span class="c1"># Sets mounted files/dirs UID to 1000</span>
+</span><span id="__span-0-15"><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"gid=1000"</span><span class="w">             </span><span class="c1"># Sets mounted files/dirs GID to 1000</span>
+</span><span id="__span-0-16"><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"allow-other"</span><span class="w">          </span><span class="c1"># Allows non-root users to access the mount</span>
+</span><span id="__span-0-17"><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"file-mode=0640"</span><span class="w">       </span><span class="c1"># Sets file permissions to rw-r-----</span>
+</span><span id="__span-0-18"><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"dir-mode=0750"</span><span class="w">        </span><span class="c1"># Sets directory permissions to rwxr-x---</span>
+</span><span id="__span-0-19"><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"region=eu-west-1"</span><span class="w">     </span><span class="c1"># Overrides S3 region for this PV</span>
+</span><span id="__span-0-20"><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"prefix=app-data/"</span><span class="w">     </span><span class="c1"># Mounts only the 'app-data/' prefix from the bucket</span>
+</span><span id="__span-0-21"><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"cache</span><span class="nv"> </span><span class="s">/mnt/host_cache/my-s3-volume"</span><span class="w"> </span><span class="c1"># Enables caching to a host path</span>
+</span><span id="__span-0-22"><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"debug"</span><span class="w">                </span><span class="c1"># Enables Mountpoint debug logging</span>
 </span><span id="__span-0-23"><span class="w">  </span><span class="nt">csi</span><span class="p">:</span>
 </span><span id="__span-0-24"><span class="w">    </span><span class="nt">driver</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">s3.csi.scality.com</span>
-</span><span id="__span-0-25"><span class="w">    </span><span class="nt">volumeHandle</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;my-s3-bucket-unique-handle&quot;</span>
+</span><span id="__span-0-25"><span class="w">    </span><span class="nt">volumeHandle</span><span class="p">:</span><span class="w"> </span><span class="s">"my-s3-bucket-unique-handle"</span>
 </span><span id="__span-0-26"><span class="w">    </span><span class="nt">volumeAttributes</span><span class="p">:</span>
-</span><span id="__span-0-27"><span class="w">      </span><span class="nt">bucketName</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;my-application-bucket&quot;</span>
+</span><span id="__span-0-27"><span class="w">      </span><span class="nt">bucketName</span><span class="p">:</span><span class="w"> </span><span class="s">"my-application-bucket"</span>
 </span></code></pre></div></td></tr></table></div>
 <h3 id="dynamic-provisioning">Dynamic Provisioning</h3>
 <p>Mount options are defined in the <code>spec.mountOptions</code> array within a <code>StorageClass</code> manifest.</p>
@@ -1928,15 +1928,15 @@ These options are passed directly to the underlying Mountpoint for S3 client.</p
 </span><span id="__span-1-6"><span class="nt">reclaimPolicy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Delete</span>
 </span><span id="__span-1-7"><span class="nt">volumeBindingMode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Immediate</span>
 </span><span id="__span-1-8"><span class="nt">mountOptions</span><span class="p">:</span>
-</span><span id="__span-1-9"><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;allow-delete&quot;</span><span class="w">         </span><span class="c1"># Allows deleting objects</span>
-</span><span id="__span-1-10"><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;uid=1000&quot;</span><span class="w">             </span><span class="c1"># Sets mounted files/dirs UID to 1000</span>
-</span><span id="__span-1-11"><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;gid=1000&quot;</span><span class="w">             </span><span class="c1"># Sets mounted files/dirs GID to 1000</span>
-</span><span id="__span-1-12"><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;allow-other&quot;</span><span class="w">          </span><span class="c1"># Allows non-root users to access the mount</span>
-</span><span id="__span-1-13"><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;file-mode=0640&quot;</span><span class="w">       </span><span class="c1"># Sets file permissions to rw-r-----</span>
-</span><span id="__span-1-14"><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;dir-mode=0750&quot;</span><span class="w">        </span><span class="c1"># Sets directory permissions to rwxr-x---</span>
-</span><span id="__span-1-15"><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;region=eu-west-1&quot;</span><span class="w">     </span><span class="c1"># Overrides S3 region for this StorageClass</span>
-</span><span id="__span-1-16"><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;prefix=app-data/&quot;</span><span class="w">     </span><span class="c1"># Mounts only the &#39;app-data/&#39; prefix from dynamically created buckets</span>
-</span><span id="__span-1-17"><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;debug&quot;</span><span class="w">                </span><span class="c1"># Enables Mountpoint debug logging</span>
+</span><span id="__span-1-9"><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"allow-delete"</span><span class="w">         </span><span class="c1"># Allows deleting objects</span>
+</span><span id="__span-1-10"><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"uid=1000"</span><span class="w">             </span><span class="c1"># Sets mounted files/dirs UID to 1000</span>
+</span><span id="__span-1-11"><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"gid=1000"</span><span class="w">             </span><span class="c1"># Sets mounted files/dirs GID to 1000</span>
+</span><span id="__span-1-12"><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"allow-other"</span><span class="w">          </span><span class="c1"># Allows non-root users to access the mount</span>
+</span><span id="__span-1-13"><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"file-mode=0640"</span><span class="w">       </span><span class="c1"># Sets file permissions to rw-r-----</span>
+</span><span id="__span-1-14"><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"dir-mode=0750"</span><span class="w">        </span><span class="c1"># Sets directory permissions to rwxr-x---</span>
+</span><span id="__span-1-15"><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"region=eu-west-1"</span><span class="w">     </span><span class="c1"># Overrides S3 region for this StorageClass</span>
+</span><span id="__span-1-16"><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"prefix=app-data/"</span><span class="w">     </span><span class="c1"># Mounts only the 'app-data/' prefix from dynamically created buckets</span>
+</span><span id="__span-1-17"><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"debug"</span><span class="w">                </span><span class="c1"># Enables Mountpoint debug logging</span>
 </span><span id="__span-1-18"><span class="nt">parameters</span><span class="p">:</span>
 </span><span id="__span-1-19"><span class="w">  </span><span class="c1"># Additional parameters for bucket creation can be added here</span>
 </span><span id="__span-1-20"><span class="w">  </span><span class="c1"># Credential secrets for dynamic provisioning</span>
@@ -2060,7 +2060,7 @@ This is enforced in both systemd and pod mounters to prevent potential security 
 <span class="normal">2</span>
 <span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-2-1"><span class="c1"># values.yaml for Helm chart</span>
 </span><span id="__span-2-2"><span class="nt">s3</span><span class="p">:</span>
-</span><span id="__span-2-3"><span class="w">  </span><span class="nt">endpointUrl</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;https://s3.example.com:8000&quot;</span>
+</span><span id="__span-2-3"><span class="w">  </span><span class="nt">endpointUrl</span><span class="p">:</span><span class="w"> </span><span class="s">"https://s3.example.com:8000"</span>
 </span></code></pre></div></td></tr></table></div>
 <h2 id="examples">Examples</h2>
 <h3 id="non-root-user-access">Non-Root User Access</h3>
@@ -2081,11 +2081,11 @@ This is enforced in both systemd and pod mounters to prevent potential security 
 </span><span id="__span-3-3"><span class="c1"># ...</span>
 </span><span id="__span-3-4"><span class="nt">spec</span><span class="p">:</span>
 </span><span id="__span-3-5"><span class="w">  </span><span class="nt">mountOptions</span><span class="p">:</span>
-</span><span id="__span-3-6"><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;uid=1001&quot;</span>
-</span><span id="__span-3-7"><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;gid=2002&quot;</span>
-</span><span id="__span-3-8"><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;allow-other&quot;</span><span class="w"> </span><span class="c1"># Crucial for non-root access</span>
-</span><span id="__span-3-9"><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;file-mode=0664&quot;</span><span class="w"> </span><span class="c1"># Example: rw-rw-r--</span>
-</span><span id="__span-3-10"><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;dir-mode=0775&quot;</span><span class="w">  </span><span class="c1"># Example: rwxrwxr-x</span>
+</span><span id="__span-3-6"><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"uid=1001"</span>
+</span><span id="__span-3-7"><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"gid=2002"</span>
+</span><span id="__span-3-8"><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"allow-other"</span><span class="w"> </span><span class="c1"># Crucial for non-root access</span>
+</span><span id="__span-3-9"><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"file-mode=0664"</span><span class="w"> </span><span class="c1"># Example: rw-rw-r--</span>
+</span><span id="__span-3-10"><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"dir-mode=0775"</span><span class="w">  </span><span class="c1"># Example: rwxrwxr-x</span>
 </span><span id="__span-3-11"><span class="w">  </span><span class="nt">csi</span><span class="p">:</span>
 </span><span id="__span-3-12"><span class="w">    </span><span class="c1"># ...</span>
 </span></code></pre></div></td></tr></table></div>
@@ -2104,7 +2104,7 @@ This is enforced in both systemd and pod mounters to prevent potential security 
 </span><span id="__span-4-3"><span class="c1"># ...</span>
 </span><span id="__span-4-4"><span class="nt">spec</span><span class="p">:</span>
 </span><span id="__span-4-5"><span class="w">  </span><span class="nt">mountOptions</span><span class="p">:</span>
-</span><span id="__span-4-6"><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;prefix=my-data/raw/&quot;</span><span class="w"> </span><span class="c1"># Note the trailing slash</span>
+</span><span id="__span-4-6"><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"prefix=my-data/raw/"</span><span class="w"> </span><span class="c1"># Note the trailing slash</span>
 </span><span id="__span-4-7"><span class="w">  </span><span class="nt">csi</span><span class="p">:</span>
 </span><span id="__span-4-8"><span class="w">    </span><span class="c1"># ...</span>
 </span></code></pre></div></td></tr></table></div>
@@ -2124,9 +2124,9 @@ This is enforced in both systemd and pod mounters to prevent potential security 
 </span><span id="__span-5-3"><span class="c1"># ...</span>
 </span><span id="__span-5-4"><span class="nt">spec</span><span class="p">:</span>
 </span><span id="__span-5-5"><span class="w">  </span><span class="nt">mountOptions</span><span class="p">:</span>
-</span><span id="__span-5-6"><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;cache</span><span class="nv"> </span><span class="s">/mnt/s3_cache_vol_abc&quot;</span>
-</span><span id="__span-5-7"><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;metadata-ttl</span><span class="nv"> </span><span class="s">600&quot;</span><span class="w">      </span><span class="c1"># Cache metadata for 10 minutes</span>
-</span><span id="__span-5-8"><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;max-cache-size</span><span class="nv"> </span><span class="s">5120&quot;</span><span class="w">   </span><span class="c1"># Limit cache to 5 GiB</span>
+</span><span id="__span-5-6"><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"cache</span><span class="nv"> </span><span class="s">/mnt/s3_cache_vol_abc"</span>
+</span><span id="__span-5-7"><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"metadata-ttl</span><span class="nv"> </span><span class="s">600"</span><span class="w">      </span><span class="c1"># Cache metadata for 10 minutes</span>
+</span><span id="__span-5-8"><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"max-cache-size</span><span class="nv"> </span><span class="s">5120"</span><span class="w">   </span><span class="c1"># Limit cache to 5 GiB</span>
 </span><span id="__span-5-9"><span class="w">  </span><span class="nt">csi</span><span class="p">:</span>
 </span><span id="__span-5-10"><span class="w">    </span><span class="c1"># ...</span>
 </span></code></pre></div></td></tr></table></div>

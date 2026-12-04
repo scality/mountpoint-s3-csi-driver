@@ -64,7 +64,7 @@
     
     
   <meta name="panzoom-theme" content="material">
-<meta name="panzoom-data" content='{"selectors": [".mermaid", ".d2"], "initial_zoom_level": 1.0}'> </head>
+<meta name="panzoom-data" content='{"selectors": [".d2", ".mermaid"], "initial_zoom_level": 1.0}'> </head>
   
   
     
@@ -1960,9 +1960,9 @@
 </span><span id="__span-0-8"><span class="s">    storage: 1200Gi # ignored, required</span>
 </span><span id="__span-0-9"><span class="s">  accessModes:</span>
 </span><span id="__span-0-10"><span class="s">    - ReadWriteMany # supported options: ReadWriteMany</span>
-</span><span id="__span-0-11"><span class="s">  storageClassName: &quot;&quot; # Required for static provisioning</span>
+</span><span id="__span-0-11"><span class="s">  storageClassName: "" # Required for static provisioning</span>
 </span><span id="__span-0-12"><span class="s">  claimRef: # To ensure no other PVCs can claim this PV</span>
-</span><span id="__span-0-13"><span class="s">    namespace: default # Namespace is required even though it&#39;s in &quot;default&quot; namespace.</span>
+</span><span id="__span-0-13"><span class="s">    namespace: default # Namespace is required even though it's in "default" namespace.</span>
 </span><span id="__span-0-14"><span class="s">    name: s3-pvc # Name of your PVC</span>
 </span><span id="__span-0-15"><span class="s">  mountOptions:</span>
 </span><span id="__span-0-16"><span class="s">    - allow-delete</span>
@@ -1980,7 +1980,7 @@
 </span><span id="__span-0-28"><span class="s">spec:</span>
 </span><span id="__span-0-29"><span class="s">  accessModes:</span>
 </span><span id="__span-0-30"><span class="s">    - ReadWriteMany # Supported options: ReadWriteMany</span>
-</span><span id="__span-0-31"><span class="s">  storageClassName: &quot;&quot; # Required for static provisioning</span>
+</span><span id="__span-0-31"><span class="s">  storageClassName: "" # Required for static provisioning</span>
 </span><span id="__span-0-32"><span class="s">  resources:</span>
 </span><span id="__span-0-33"><span class="s">    requests:</span>
 </span><span id="__span-0-34"><span class="s">      storage: 1200Gi # Ignored, required</span>
@@ -2005,8 +2005,8 @@
 </span><span id="__span-0-53"><span class="s">      containers:</span>
 </span><span id="__span-0-54"><span class="s">      - name: s3-app</span>
 </span><span id="__span-0-55"><span class="s">        image: ubuntu</span>
-</span><span id="__span-0-56"><span class="s">        command: [&quot;/bin/sh&quot;]</span>
-</span><span id="__span-0-57"><span class="s">        args: [&quot;-c&quot;, &quot;echo &#39;Hello from the container!&#39; &gt;&gt; /data/$(date -u).txt; tail -f /dev/null&quot;]</span>
+</span><span id="__span-0-56"><span class="s">        command: ["/bin/sh"]</span>
+</span><span id="__span-0-57"><span class="s">        args: ["-c", "echo 'Hello from the container!' &gt;&gt; /data/$(date -u).txt; tail -f /dev/null"]</span>
 </span><span id="__span-0-58"><span class="s">        volumeMounts:</span>
 </span><span id="__span-0-59"><span class="s">        - name: persistent-storage</span>
 </span><span id="__span-0-60"><span class="s">          mountPath: /data</span>

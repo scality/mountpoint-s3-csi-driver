@@ -64,7 +64,7 @@
     
     
   <meta name="panzoom-theme" content="material">
-<meta name="panzoom-data" content='{"selectors": [".mermaid", ".d2"], "initial_zoom_level": 1.0}'> </head>
+<meta name="panzoom-data" content='{"selectors": [".d2", ".mermaid"], "initial_zoom_level": 1.0}'> </head>
   
   
     
@@ -1804,7 +1804,7 @@
 <span class="normal">2</span>
 <span class="normal">3</span>
 <span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-0-1"><span class="c1"># Find pods with S3 PVCs</span>
-</span><span id="__span-0-2">kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>--all-namespaces<span class="w"> </span>-o<span class="w"> </span>json<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">&#39;.items[] | select(.spec.volumes[]?.persistentVolumeClaim) | &quot;\(.metadata.namespace)/\(.metadata.name)&quot;&#39;</span>
+</span><span id="__span-0-2">kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>--all-namespaces<span class="w"> </span>-o<span class="w"> </span>json<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.items[] | select(.spec.volumes[]?.persistentVolumeClaim) | "\(.metadata.namespace)/\(.metadata.name)"'</span>
 </span><span id="__span-0-3">
 </span><span id="__span-0-4"><span class="c1"># Delete application pods that use S3 volumes</span>
 </span></code></pre></div></td></tr></table></div>
@@ -1814,7 +1814,7 @@
 <span class="normal">2</span>
 <span class="normal">3</span>
 <span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-1-1"><span class="c1"># List PVCs using S3 volumes</span>
-</span><span id="__span-1-2">kubectl<span class="w"> </span>get<span class="w"> </span>pvc<span class="w"> </span>--all-namespaces<span class="w"> </span>-o<span class="w"> </span>json<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">&#39;.items[] | select(.spec.volumeName | startswith(&quot;s3-&quot;)) | &quot;\(.metadata.namespace)/\(.metadata.name)&quot;&#39;</span>
+</span><span id="__span-1-2">kubectl<span class="w"> </span>get<span class="w"> </span>pvc<span class="w"> </span>--all-namespaces<span class="w"> </span>-o<span class="w"> </span>json<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.items[] | select(.spec.volumeName | startswith("s3-")) | "\(.metadata.namespace)/\(.metadata.name)"'</span>
 </span><span id="__span-1-3">
 </span><span id="__span-1-4"><span class="c1"># Delete PVCs as needed</span>
 </span></code></pre></div></td></tr></table></div>
@@ -1823,7 +1823,7 @@
 <span class="normal">2</span>
 <span class="normal">3</span>
 <span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-2-1"><span class="c1"># List PVs using the S3 CSI driver</span>
-</span><span id="__span-2-2">kubectl<span class="w"> </span>get<span class="w"> </span>pv<span class="w"> </span>-o<span class="w"> </span>json<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">&#39;.items[] | select(.spec.csi.driver == &quot;s3.csi.scality.com&quot;) | .metadata.name&#39;</span>
+</span><span id="__span-2-2">kubectl<span class="w"> </span>get<span class="w"> </span>pv<span class="w"> </span>-o<span class="w"> </span>json<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.items[] | select(.spec.csi.driver == "s3.csi.scality.com") | .metadata.name'</span>
 </span><span id="__span-2-3">
 </span><span id="__span-2-4"><span class="c1"># Delete PVs as needed</span>
 </span></code></pre></div></td></tr></table></div>
@@ -1844,13 +1844,13 @@
 <h3 id="step-4-uninstall-the-s3-csi-driver-helm-release">Step 4: Uninstall the S3 CSI Driver Helm Release</h3>
 <p>Detect the namespace where the driver is installed and export it as an environment variable:</p>
 <div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-6-1"><span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>--all-namespaces<span class="w"> </span>-l<span class="w"> </span>app.kubernetes.io/name<span class="o">=</span>scality-mountpoint-s3-csi-driver<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">&#39;{.items[0].metadata.namespace}&#39;</span><span class="k">)</span>
-</span><span id="__span-6-2"><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Scality CSI Driver for S3 found in namespace: </span><span class="si">${</span><span class="nv">NAMESPACE</span><span class="si">}</span><span class="s2">&quot;</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-6-1"><span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>--all-namespaces<span class="w"> </span>-l<span class="w"> </span>app.kubernetes.io/name<span class="o">=</span>scality-mountpoint-s3-csi-driver<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.items[0].metadata.namespace}'</span><span class="k">)</span>
+</span><span id="__span-6-2"><span class="nb">echo</span><span class="w"> </span><span class="s2">"Scality CSI Driver for S3 found in namespace: </span><span class="si">${</span><span class="nv">NAMESPACE</span><span class="si">}</span><span class="s2">"</span>
 </span></code></pre></div></td></tr></table></div>
 <p>Get the secret name from the Helm release:</p>
 <div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-7-1"><span class="nb">export</span><span class="w"> </span><span class="nv">SECRET_NAME</span><span class="o">=</span><span class="k">$(</span>helm<span class="w"> </span>get<span class="w"> </span>values<span class="w"> </span>scality-mountpoint-s3-csi-driver<span class="w"> </span>-n<span class="w"> </span><span class="si">${</span><span class="nv">NAMESPACE</span><span class="si">}</span><span class="w"> </span>-o<span class="w"> </span>json<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">&#39;.s3CredentialSecret.name // &quot;s3-secret&quot;&#39;</span><span class="k">)</span>
-</span><span id="__span-7-2"><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Secret name: </span><span class="si">${</span><span class="nv">SECRET_NAME</span><span class="si">}</span><span class="s2">&quot;</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-7-1"><span class="nb">export</span><span class="w"> </span><span class="nv">SECRET_NAME</span><span class="o">=</span><span class="k">$(</span>helm<span class="w"> </span>get<span class="w"> </span>values<span class="w"> </span>scality-mountpoint-s3-csi-driver<span class="w"> </span>-n<span class="w"> </span><span class="si">${</span><span class="nv">NAMESPACE</span><span class="si">}</span><span class="w"> </span>-o<span class="w"> </span>json<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.s3CredentialSecret.name // "s3-secret"'</span><span class="k">)</span>
+</span><span id="__span-7-2"><span class="nb">echo</span><span class="w"> </span><span class="s2">"Secret name: </span><span class="si">${</span><span class="nv">SECRET_NAME</span><span class="si">}</span><span class="s2">"</span>
 </span></code></pre></div></td></tr></table></div>
 <p><strong>Uninstall the release:</strong></p>
 <div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-8-1">helm<span class="w"> </span>uninstall<span class="w"> </span>scality-mountpoint-s3-csi-driver<span class="w"> </span>-n<span class="w"> </span><span class="si">${</span><span class="nv">NAMESPACE</span><span class="si">}</span>

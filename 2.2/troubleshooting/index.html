@@ -64,7 +64,7 @@
     
     
   <meta name="panzoom-theme" content="material">
-<meta name="panzoom-data" content='{"selectors": [".mermaid", ".d2"], "initial_zoom_level": 1.0}'> </head>
+<meta name="panzoom-data" content='{"selectors": [".d2", ".mermaid"], "initial_zoom_level": 1.0}'> </head>
   
   
     
@@ -2021,7 +2021,7 @@
 <span class="normal">2</span>
 <span class="normal">3</span>
 <span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-2-1"><span class="nt">volumeMounts</span><span class="p">:</span>
-</span><span id="__span-2-2"><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">mountPath</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;/data&quot;</span>
+</span><span id="__span-2-2"><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">mountPath</span><span class="p">:</span><span class="w"> </span><span class="s">"/data"</span>
 </span><span id="__span-2-3"><span class="w">    </span><span class="nt">subPath</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">some-prefix</span>
 </span><span id="__span-2-4"><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">vol</span>
 </span></code></pre></div></td></tr></table></div>
@@ -2113,11 +2113,11 @@
 <span class="normal">5</span>
 <span class="normal">6</span>
 <span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-5-1"><span class="c1"># Check blocking conditions</span>
-</span><span id="__span-5-2">kubectl<span class="w"> </span>get<span class="w"> </span>namespace<span class="w"> </span><span class="si">${</span><span class="nv">NAMESPACE</span><span class="si">}</span><span class="w"> </span>-o<span class="w"> </span>json<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span><span class="s1">&#39;.status.conditions&#39;</span>
+</span><span id="__span-5-2">kubectl<span class="w"> </span>get<span class="w"> </span>namespace<span class="w"> </span><span class="si">${</span><span class="nv">NAMESPACE</span><span class="si">}</span><span class="w"> </span>-o<span class="w"> </span>json<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span><span class="s1">'.status.conditions'</span>
 </span><span id="__span-5-3">
 </span><span id="__span-5-4"><span class="c1"># Force remove finalizers (use with caution)</span>
 </span><span id="__span-5-5">kubectl<span class="w"> </span>get<span class="w"> </span>namespace<span class="w"> </span><span class="si">${</span><span class="nv">NAMESPACE</span><span class="si">}</span><span class="w"> </span>-o<span class="w"> </span>json<span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-5-6"><span class="w">  </span>jq<span class="w"> </span><span class="s1">&#39;.spec = {&quot;finalizers&quot;:[]}&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-6"><span class="w">  </span>jq<span class="w"> </span><span class="s1">'.spec = {"finalizers":[]}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-5-7"><span class="w">  </span>kubectl<span class="w"> </span>replace<span class="w"> </span>--raw<span class="w"> </span>/api/v1/namespaces/<span class="si">${</span><span class="nv">NAMESPACE</span><span class="si">}</span>/finalize<span class="w"> </span>-f<span class="w"> </span>-
 </span></code></pre></div></td></tr></table></div>
 <h3 id="persistentvolumes-stuck-terminating">PersistentVolumes Stuck Terminating</h3>
@@ -2129,7 +2129,7 @@
 </span><span id="__span-6-2">kubectl<span class="w"> </span>describe<span class="w"> </span>pv<span class="w"> </span>&lt;pv-name&gt;
 </span><span id="__span-6-3">
 </span><span id="__span-6-4"><span class="c1"># Remove finalizers if needed</span>
-</span><span id="__span-6-5">kubectl<span class="w"> </span>patch<span class="w"> </span>pv<span class="w"> </span>&lt;pv-name&gt;<span class="w"> </span>-p<span class="w"> </span><span class="s1">&#39;{&quot;metadata&quot;:{&quot;finalizers&quot;:null}}&#39;</span>
+</span><span id="__span-6-5">kubectl<span class="w"> </span>patch<span class="w"> </span>pv<span class="w"> </span>&lt;pv-name&gt;<span class="w"> </span>-p<span class="w"> </span><span class="s1">'{"metadata":{"finalizers":null}}'</span>
 </span></code></pre></div></td></tr></table></div>
 <h3 id="orphaned-helm-release">Orphaned Helm Release</h3>
 <div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>

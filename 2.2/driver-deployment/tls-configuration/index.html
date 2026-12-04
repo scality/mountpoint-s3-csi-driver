@@ -64,7 +64,7 @@
     
     
   <meta name="panzoom-theme" content="material">
-<meta name="panzoom-data" content='{"selectors": [".mermaid", ".d2"], "initial_zoom_level": 1.0}'> </head>
+<meta name="panzoom-data" content='{"selectors": [".d2", ".mermaid"], "initial_zoom_level": 1.0}'> </head>
   
   
     
@@ -1950,7 +1950,7 @@ Helm creates the ConfigMap in both required namespaces automatically.</p>
 <span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-3-1">helm<span class="w"> </span>upgrade<span class="w"> </span>scality-s3-csi<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-3-2"><span class="w">  </span>./charts/scality-mountpoint-s3-csi-driver<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-3-3"><span class="w">  </span>--namespace<span class="w"> </span>kube-system<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-3-4"><span class="w">  </span>--reuse-values<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-3-4"><span class="w">  </span>--reset-then-reuse-values<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-3-5"><span class="w">  </span>--set-file<span class="w"> </span>tls.caCertData<span class="o">=</span>/path/to/new/ca.crt
 </span></code></pre></div></td></tr></table></div>
 <p>Helm updates the ConfigMap in both namespaces. Existing pods will pick up the change
@@ -2021,7 +2021,7 @@ delete the manually created ConfigMaps first — Helm cannot adopt resources it 
 </span><span id="__span-7-3">helm<span class="w"> </span>upgrade<span class="w"> </span>scality-s3-csi<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-7-4"><span class="w">  </span>./charts/scality-mountpoint-s3-csi-driver<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-7-5"><span class="w">  </span>--namespace<span class="w"> </span>kube-system<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-7-6"><span class="w">  </span>--reuse-values<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-7-6"><span class="w">  </span>--reset-then-reuse-values<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-7-7"><span class="w">  </span>--set<span class="w"> </span>tls.caCertConfigMap<span class="o">=</span>s3-ca-cert<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-7-8"><span class="w">  </span>--set-file<span class="w"> </span>tls.caCertData<span class="o">=</span>/path/to/your/ca.crt
 </span></code></pre></div></td></tr></table></div>
@@ -2150,7 +2150,7 @@ ConfigMap manually in the correct namespace:</p>
 </li>
 <li>
 <p>The ConfigMap has the correct key:</p>
-<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-12-1">kubectl<span class="w"> </span>get<span class="w"> </span>configmap<span class="w"> </span>s3-ca-cert<span class="w"> </span>-n<span class="w"> </span>mount-s3<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">&#39;{.data}&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-c<span class="w"> </span><span class="m">100</span>
+<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-12-1">kubectl<span class="w"> </span>get<span class="w"> </span>configmap<span class="w"> </span>s3-ca-cert<span class="w"> </span>-n<span class="w"> </span>mount-s3<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-c<span class="w"> </span><span class="m">100</span>
 </span></code></pre></div></td></tr></table></div>
 </li>
 </ol>

@@ -64,7 +64,7 @@
     
     
   <meta name="panzoom-theme" content="material">
-<meta name="panzoom-data" content='{"selectors": [".mermaid", ".d2"], "initial_zoom_level": 1.0}'> </head>
+<meta name="panzoom-data" content='{"selectors": [".d2", ".mermaid"], "initial_zoom_level": 1.0}'> </head>
   
   
     
@@ -1827,7 +1827,7 @@
 <p><strong>Tools:</strong></p>
 <ul>
 <li><code>kubectl</code> configured to communicate with the cluster.</li>
-<li><a href="https://helm.sh/docs/intro/install/">Helm</a> v3.8.0 or newer installed.</li>
+<li><a href="https://helm.sh/docs/intro/install/">Helm</a> v3.8.0 or newer installed (v3.14.0 or newer for the upgrade commands in the <a href="../upgrade-guide/">Upgrade Guide</a>).</li>
 <li><code>jq</code> (optional but recommended) for parsing JSON output in troubleshooting commands.</li>
 </ul>
 <p><strong>RBAC (Role-Based Access Control):</strong></p>
@@ -1849,7 +1849,7 @@
 <tbody>
 <tr>
 <td><strong>Scality CSI Driver for S3</strong></td>
-<td><code>ghcr.io/scality/mountpoint-s3-csi-driver:2.2.0</code></td>
+<td><code>ghcr.io/scality/mountpoint-s3-csi-driver:2.2.1</code></td>
 <td>GitHub Container Registry (GHCR)</td>
 <td>Main CSI driver functionality</td>
 </tr>
