@@ -1,0 +1,39 @@
+name: Release Check
+
+# Every pull request keeps the tree releasable: every version place holds the
+# Chart.yaml version and its release notes are written (see RELEASING.md).
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - '**'
+
+permissions:
+  contents: read
+
+jobs:
+  release-check:
+    name: Run
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Set up Go
+        uses: actions/setup-go@v6
+        with:
+          go-version-file: 'go.mod'
+          cache: true
+
+      - name: Test the release targets
+        run: go test -tags mage ./magefiles/
+
+      - name: Install Mage
+        run: |
+          go install github.com/magefile/mage@v1.17.2
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: Check the version places and the release notes
+        run: mage release:check
