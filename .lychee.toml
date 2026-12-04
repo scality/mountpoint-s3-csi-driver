@@ -80,6 +80,8 @@ exclude = [
     # Exclude AWS URLs with URL-encoded variables (cause 403 errors)
     "^https?://s3\\.amazonaws\\.com/.*\\$\\{.*\\}.*$",
     "^https?://s3\\.amazonaws\\.com/.*\\%7B.*\\%7D.*$",
+    "^https?://get\\.helm\\.sh/.*\\$\\{.*\\}.*$",
+    "^https?://get\\.helm\\.sh/.*\\%7B.*\\%7D.*$",
 
     # Exclude GitHub edit/blob URLs that may not be accessible
     "github\\.com/.*/edit/",

@@ -1,0 +1,10 @@
+# Build context for tests/e2e/Dockerfile (BuildKit reads <Dockerfile>.dockerignore).
+# Send only what the e2e test image copies.
+*
+!go.mod
+!go.sum
+!magefiles/
+!charts/
+!tests/e2e/
+tests/e2e/test-results/
+**/credentials
