@@ -54,6 +54,42 @@ jobs:
       # release.yaml publishes both platforms with the release tag.
       platforms: linux/amd64
 
+  verify-driver-version:
+    name: Verify Driver Version
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    needs: dev-image
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Pull Dev Image
+        run: docker pull ghcr.io/${{ github.repository }}:${{ github.sha }}
+
+      - name: Compare driver version with Chart.yaml
+        env:
+          IMAGE: ghcr.io/${{ github.repository }}:${{ github.sha }}
+        run: |
+          expected=$(sed -n 's/^version: *//p' charts/scality-mountpoint-s3-csi-driver/Chart.yaml | tr -d '"\047 \r')
+          actual=$(docker run --rm --entrypoint /bin/scality-s3-csi-driver "$IMAGE" -version | jq -r '.driverVersion')
+          if ! echo "$expected" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+' || [ "$actual" != "$expected" ]; then
+            echo "::error::Driver version mismatch: image reports driverVersion '${actual}' but Chart.yaml version is '${expected}'"
+            exit 1
+          fi
+          echo "Driver version ${actual} matches Chart.yaml"
+
   e2e-tests:
     name: v${{ matrix.ring_version }}
     runs-on: ubuntu-22.04-8core
