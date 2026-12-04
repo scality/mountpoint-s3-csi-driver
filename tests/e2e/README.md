@@ -168,7 +168,7 @@ docker run --rm --network host \
   -v "$PWD/integration_config.json:/workspace/tests/e2e/integration_config.json:ro" \
   -e JUNIT_REPORT=test-results/e2e-tests-results.xml \
   -v "$PWD/test-results:/workspace/tests/e2e/test-results" \
-  ghcr.io/scality/mountpoint-s3-csi-driver/e2e-tests:2.2.0
+  ghcr.io/scality/mountpoint-s3-csi-driver/e2e-tests:2.2.1
 ```
 
 `nerdctl run` takes the same options. To build the image locally:
