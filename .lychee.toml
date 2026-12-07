@@ -94,8 +94,8 @@ exclude = [
     # Exclude GitHub release URLs for this repository (allows merging docs before release)
     "github\\.com/scality/mountpoint-s3-csi-driver/releases/",
 
-    # Exclude Red Hat content gateway URLs with shell variables
-    "^https?://developers\\.redhat\\.com/content-gateway/",
+    # Exclude the OpenShift CRC mirror URL built with a shell variable in .github/actions/crc-setup
+    "^https?://mirror\\.openshift\\.com/pub/openshift-v4/clients/crc/",
 
     # Exclude CRC (CodeReady Containers) API endpoint
     "^https?://api\\.crc\\.testing",
