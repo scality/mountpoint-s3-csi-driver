@@ -38,10 +38,10 @@ runs:
       shell: bash
       run: |
         CRC_VERSION="${{ inputs.crc_version }}"
-        CRC_URL="https://developers.redhat.com/content-gateway/rest/mirror/pub/openshift-v4/clients/crc/${CRC_VERSION}/crc-linux-amd64.tar.xz"
+        CRC_URL="https://mirror.openshift.com/pub/openshift-v4/clients/crc/${CRC_VERSION}/crc-linux-amd64.tar.xz"
 
         echo "Downloading CRC ${CRC_VERSION}..."
-        curl -sL "${CRC_URL}" -o crc.tar.xz
+        curl -fsSL "${CRC_URL}" -o crc.tar.xz
         tar xf crc.tar.xz
         sudo mv crc-linux-*-amd64/crc /usr/local/bin/
         rm -rf crc.tar.xz crc-linux-*-amd64
